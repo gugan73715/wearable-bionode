@@ -1,53 +1,93 @@
 # BioNode Project Log
 
-## Date 13/11/2026 (Revamp Day)
+Running daily log of design decisions, part choices, problems, and lessons.
+Capture as you work. Reasoning and lessons inline are the point, not rigid structure.
 
-- **MAJOR ARCHITECTURAL CHANGE:** 
+**Project:** Wearable BioNode (v1 revamp)    
+**Maintainer:** Gugan Sivakumar     
+**Started:** 2026-11-13 (log started; project predates this)    
 
-The major architectural change this revamp is the jump from an MCU-class device to an application-processor-class one, targeting the tier of Apple, Samsung, and Google smartwatches rather than a simple MCU wearable. The earlier design was a single real-time MCU running everything with no OS. The revamp moves to a heterogeneous processor: an applications core running open-source Linux, plus a real-time core running an RTOS as t3he always-on sensing core, the same split those commercial smartwatches use (a rich AP alongside an always-on low-power domain).
+Conventions (optional tags for findability later):   
+- **Important:** flag a technical insight or lesson worth finding again.    
+- **Decision:** a choice made (part, approach, value) with the reasoning.    
+- **Mistake:** something done wrong and the correction, so it is not repeated.    
 
-The applications domain adds a full Linux environment: substantially more compute, a real operating system with a filesystem, process model, and driver framework, high-speed external DDR memory, and managed storage, a different class of platform than a bare-metal MCU.
+## Open Action Items
 
-The cost is a large step up in complexity. On hardware, it brings in high-speed external DDR memory, a high-speed display interface, managed storage, and a multi-rail power architecture feeding the applications processor, all on a compact mixed-signal board alongside sensitive analog and multi-band RF. On software, it adds the entire embedded-Linux stack (bootloader, kernel, devicetree, BSP, graphics) on top of the RTOS firmware, a major new effort. It also opens a different class of problems to solve: memory sourcing and cost, open-source driver support for the GPU and the display, and how the real-time and Linux domains share the display across power states.
+- [ ] Resolve circuit-domain assignment between the two boards (RF vs digital vs analog placement)
+- [ ] Read up on RF rectification into the analog sensor front end (analog CMOS, small/large signal analysis) and how to mitigate the resulting DC offset
+- [ ] Settle OS choice for V1 (vendor BSP vs other), which gates the final SoC requirements
+- [ ] Source the SoC (stock/price); likely global sourcing, not LCSC
+- [ ] Spend time on software basics given no software background, before Linux bring-up
+- [ ] Source RAM: LPDDR4x, 1-2GB; currently expensive with almost no stock
+- [ ] Finish the 2026-11-20 SoC decision entry (details cut off)
 
-- Started research on similar market options, specifically Apple / Samsung / Garmin watches. Focusing on high level like OS, processor, display, power managment etc..
+<details>
+<summary>Closed Action Items (click to expand)</summary>
 
-- Looked into memory on popular options, DDR DRAM seems standard but often integrated as a SiP (Apple), not a option for me and even a SoM will be too big. Going with external DDR DRAM, for storage considering a eMMC.
+- [x] <finished item> (yyyy-mm-dd, one-line resolution or 'dropped: reason')
 
-- Sticking with BLE, GNSS and S-band LoRA for now. No LTE, mainly cause of extra complexity and power budget. Probably going to use users's phone to access any LTE based features via BLE, similar to some apple watch models. Will consider LTE for V2.
+</details>
 
-- As for circuit domain assignment between boards, still some problems to be figured out here. Reading up on stuff like circuit domain coexistance, RF desense etc..
+## Context (pre-revamp architecture, for reference)
 
-- Never forget most things in real world is non linear. RF on analog sensor board can still cause problems due to rectification turning RF into a DC offset. Reading up a bit on Analog CMOS, small and large sig analysis.
+- MCU-only design: a single nRF (Nordic) microcontroller running everything in the real-time domain, no operating system
+- RTOS/bare-metal firmware on Zephyr/nRF Connect SDK, with devicetree, SMF state machine, and zbus messaging as early priorities
+- Biosignal sensing suite: 24-bit ECG/EMG, optical PPG/SpO2/HR, EDA, body temperature, and motion (IMU), with IMU-driven motion-artifact cancellation on the sensitive channels
+- Staged ESD/defibrillation electrode protection: GDT coarse clamp, leakage-limiting series R, bidirectional TVS fine clamp
+- Ag/AgCl electrode electrochemistry underpinning the sensing front end
+- Extensive LTspice work on supply/reference filtering, PDN design, and the protection network
+- Three co-located radios (BLE, GNSS, dual-band LoRa including S-band satellite), each with per-band SAW filtering and LC matching, time-multiplexed for coexistence
+- Emergency beacon: anomaly detection, GNSS self-location, and tiered alerting (BLE-to-phone relay, terrestrial LoRa, satellite fallback)
+- Miniaturized wrist wearable on a dense mixed-signal board, two-board compute/sensor split joined by a mezzanine connector
+- Personal passion project, pursued for learning and the engineering challenge, designed as if for commercialization as good practice
 
-- Looked through NXP's AP SoCs, some good options like imx8ulp.
+## Date: 2026-11-13 (Revamp Day)
 
-## Date 16/11/2026
+- **Decision / MAJOR ARCHITECTURAL CHANGE:** moving from an MCU-class device to an application-processor-class one, targeting the tier of Apple, Samsung, and Google smartwatches rather than a simple MCU wearable. The earlier design was a single real-time MCU running everything with no OS. The revamp moves to a heterogeneous processor: an applications core running open-source Linux, plus a real-time core running an RTOS as the always-on sensing core, the same split those commercial smartwatches use (a rich AP alongside an always-on low-power domain).
 
-- looking into open source linux based OS for wearables. Need a rough idea of the OS to get processor requirements.
+- The applications domain adds a full Linux environment: substantially more compute, a real operating system with a filesystem, process model, and driver framework, external DDR memory, and managed storage, a different class of platform than a bare-metal MCU.
 
-- There are some OS options but nothing concrete and they all restrict SoC options.
+- **Important:** the cost is a large step up in complexity. On hardware, it brings in external DDR memory, a display interface, managed storage, and a multi-rail power architecture feeding the applications processor, all on a compact mixed-signal board alongside sensitive analog and multi-band RF. On software, it adds the entire embedded-Linux stack (bootloader, kernel, devicetree, BSP, graphics) on top of the RTOS firmware. It also opens a different class of problems: memory sourcing and cost, open-source driver support for the GPU and the display, and how the real-time and Linux domains share the display across power states.
 
-- Gonna do touch screen GUI, possibly GPU rendered.
+- Started research on similar market options, specifically Apple / Samsung / Garmin watches. Focusing on high level: OS, processor, display, power management, etc.
 
-- ML something for V2 maybe. But speccing memory and compute keeping that in mind.
+- Looked into memory on popular options. DDR DRAM seems standard but often integrated as a SiP (Apple), not an option for me, and even a SoM will be too big. Going with external DDR DRAM; for storage, considering an eMMC.
 
-- Sourcing SoC is very diffcult. Most have no stock in LCSC. Will likely have to use global sourcing.
+- **Decision:** sticking with BLE, GNSS, and S-band LoRa for now. No LTE, mainly due to extra complexity and power budget. Probably going to use the user's phone to access any LTE-based features via BLE, similar to some Apple Watch models. Will consider LTE for V2.
 
-- Likely going with imx7/8ulp, trying find a version that has stock and decent price.
+- Circuit-domain assignment between boards still has problems to figure out. Reading up on circuit-domain coexistence, RF desense, etc.
 
-- Considering a vendor BSP with very little modification for V1, NXP has good support for linux.
+- **Important:** never forget most things in the real world are nonlinear. RF on the analog sensor board can still cause problems due to rectification turning RF into a DC offset. Reading up on analog CMOS, small- and large-signal analysis.
 
-- Looked into a rough idea of what software architecture will look like, just to know what i am getting myself into and scope of things. Good news is there is a lot of documentation on running linux on NXP SoC'c, alot of step by step guides as well. Bad news is it is still quite a bit complicated for me without any software background. Will likely need to spend some time on software basics.
+- Looked through NXP's AP SoCs, some good options like the imx8ulp.
 
-- For RAM, LPDDR4x seems to be best option for wearables mainly cause of low power and lower voltage helps lower power consumption. Geenrally supported by NXP SoC's as well. Apple seems to using from 1-4GB based on model. Targetting 1-2GB.
+## Date: 2026-11-16
 
-- Looked through LCSC for RAM options, shortlisted two - W66DP2RQ (Winbond, 1GB LPDDR4/4x SDRAM) and K4F8E3S4HD (Samsung, 1GB LPDDR4 SDRAM). Package seems to standard at 200FBGA (about 10x15mm), it is big but no other option. Crazy expensive and almost no stock. Nuts.
+- Looking into open-source Linux-based OS for wearables. Need a rough idea of the OS to pin down processor requirements.
 
-- Spending some time on RAM datasheet, just to get a idea.
+- There are some OS options but nothing concrete, and they all restrict SoC choice.
 
-- Re-Init the repo with more detailed folder structure for proper documentation.
+- **Decision:** going with a touchscreen GUI, possibly GPU-rendered.
 
-## Date 20/11/2026
+- ML something for V2 maybe. But speccing memory and compute with that in mind.
 
-- Decided on MIMX8UD5DVK08SC NXP imx8ulp SoC - 
+- Sourcing the SoC is very difficult. Most have no stock on LCSC. Will likely have to use global sourcing.
+
+- Likely going with imx7/8ulp; trying to find a version with stock and a decent price.
+
+- **Decision:** considering a vendor BSP with very little modification for V1. NXP has good Linux support.
+
+- Looked into a rough idea of the software architecture, to understand scope and what I am getting into. Good news: lots of documentation on running Linux on NXP SoCs, plenty of step-by-step guides. Bad news: still quite complicated for me with no software background. Will need to spend time on software basics.
+
+- **Decision:** for RAM, LPDDR4x seems the best option for wearables, mainly low power and lower voltage helping power consumption; generally supported by NXP SoCs too. Apple uses 1-4GB depending on model. Targeting 1-2GB.
+
+- Looked through LCSC for RAM; shortlisted two: W66DP2RQ (Winbond, 1GB LPDDR4/4x SDRAM) and K4F8E3S4HD (Samsung, 1GB LPDDR4 SDRAM). Package is standard at 200FBGA (about 10x15mm), big but no other option. RAM is crazy expensive and almost no stock.
+
+- Spending time on the RAM datasheet to get an idea.
+
+- Re-init the repo with a more detailed folder structure for proper documentation.
+
+## Date: 2026-11-20
+
+- **Decision:** chose the MIMX8UD5DVK08SC NXP i.MX 8ULP SoC - <finish: reasoning, stock/price/source note>
