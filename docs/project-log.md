@@ -90,4 +90,29 @@ Conventions (optional tags for findability later):
 
 ## Date: 2026-11-20
 
-- **Decision:** chose the MIMX8UD5DVK08SC NXP i.MX 8ULP SoC - <finish: reasoning, stock/price/source note>
+- **Decision:** Chose the MIMX8UD5DVK08SC NXP i.MX 8ULP SoC - 2 A-35 AP cores and 1 M33F RTOS core, can run linux and very good support for linux for nxp, ultra low power and designed for wearables, GPU, LPDDR4/4x controller, eMMC5.1 support, MIPI for display and most importantly it is not outrageously expensive and can source from JLC global sourcing.
+
+- Looking into how to calculate the compute and requirments for a OS to run on a specific processor, need to spend some time on it.
+
+- Looked into hardware vs firmware DSP, DSP core can run parallely with the main cores and use way less power but needs a full init and code for it adding software complexity. Will spend some more time on it to decide CMSIS-DSP or DSP core.
+
+- Reading the imx linux user guide, a lot of step by step info there. Good documentation. One issue found so far: No info on downloading a image to NAND flash using uboot. They mainly support eMMC, SD and NOR Flash. 
+
+- Found another RAM option: K4U6E3S4AA-MGCL - Samsung 2GB LPDDR4x SDRAM 4266 Mbps FBGA-200, 72CAD and little stock. Three RAM options so far.
+
+## Date: 2026-11-23
+
+- Research on display options, most market options seem to be use AMOLED seems to be because in AMOLED, each pixel emits its own light, thin and small form factor and higher quality image. Targetting around 1.8" AMOLED with MIPI-DSI and touch screen.
+
+- Displaymodule.com has some good options: DMGXO0178X3CA - 1.78" 368×448 AMOLED MIPI/SPI, On-Cell Touch, ICNA3311. Specs look good but no touch or display driver firmware support for imx8ulp linux. 
+
+- **Important:** Display driver IC ICNA3311 is same as CO5300 which has zephyr driver fimrware so really nice but no linux DRM driver. Cannot run on AP domain without custom fimrware.
+
+- Will continue looking into display option, ideally i find something with nxp offical linux DRM support for imx8ulp
+
+## Date: 2026-11-27
+
+- Reference, apple watch uses 64/128 GB flash. Targeting around the same range but will not finalize until OS requirement is finalized.
+
+- Two decent options: SDADA4DR-64G - Sandisk 64GB eMMC 5.1 BGA-254(11.5x13), 55 CAD, very little stock and FEMDNN064G-C9A61 - Foresee 64GB eMMC 5.1 FBGA-153(11.5x13), 38 CAD, decent stock. Specs mostly same but documentation and support on sandisk will be much better, need it especially since i am not a expert in memory. Leaning towards sandisk, worth the extra cost.
+

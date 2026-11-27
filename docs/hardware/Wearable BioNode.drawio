@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36">
   <diagram name="Page-1" id="CBl6GuvdJ9SK1baWPvYd">
-    <mxGraphModel dx="834" dy="575" grid="0" gridSize="10" guides="0" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#ffffff" math="0" shadow="0">
+    <mxGraphModel dx="4285" dy="2548" grid="0" gridSize="10" guides="0" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -25,7 +25,7 @@
         <mxCell id="eroszRtAwOHyx4oIQ_r--12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;(Not Confirmed) &lt;/b&gt;Silver plated Titanium Dry Electrodes (Bottom of PCB) - (1 ECG, 2 EMG, 1 RLD)" vertex="1">
           <mxGeometry height="80" width="173" x="761" y="230" as="geometry" />
         </mxCell>
-        <mxCell id="eroszRtAwOHyx4oIQ_r--14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="i.MX 8ULP -&lt;span class=&quot;text-ellipsis overflow-hidden whitespace-nowrap&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;div&gt;&lt;span class=&quot;text-ellipsis overflow-hidden whitespace-nowrap&quot;&gt;MIMX8UD5DVK08SC&lt;br&gt;&lt;br&gt;2 x Arm Cortex A-35 core&lt;br&gt;1 x Arm Cortex-M33F core&lt;br&gt;Tensilica HiFi4 DSP&lt;br&gt;GPU3D&lt;br&gt;GPU2D CPC Core&lt;br&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;text-ellipsis overflow-hidden whitespace-nowrap&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;text-ellipsis overflow-hidden whitespace-nowrap&quot;&gt;32-bit LPDDR3/4/4x&lt;br&gt;3 x eMMC 5.1 / SD 3.0&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="eroszRtAwOHyx4oIQ_r--14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="i.MX 8ULP -&lt;span class=&quot;text-ellipsis overflow-hidden whitespace-nowrap&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;div&gt;&lt;span class=&quot;text-ellipsis overflow-hidden whitespace-nowrap&quot;&gt;MIMX8UD5DVK08SC&lt;br&gt;&lt;br&gt;2 x Arm Cortex A-35 core&lt;br&gt;1 x Arm Cortex-M33F core&lt;br&gt;Tensilica HiFi4 DSP&lt;br&gt;GPU3D&lt;br&gt;GPU2D CPC Core&lt;br&gt;MIPI DSI / CSI&lt;br&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;text-ellipsis overflow-hidden whitespace-nowrap&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;text-ellipsis overflow-hidden whitespace-nowrap&quot;&gt;32-bit LPDDR3/4/4x&lt;br&gt;3 x eMMC 5.1 / SD 3.0&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="476" width="183" x="1874" y="846" as="geometry" />
         </mxCell>
         <mxCell id="eroszRtAwOHyx4oIQ_r--15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="IMU -&amp;nbsp;LSM6DSV16X (w/ QVAR)" vertex="1">
