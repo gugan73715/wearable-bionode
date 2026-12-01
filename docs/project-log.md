@@ -116,3 +116,18 @@ Conventions (optional tags for findability later):
 
 - Two decent options: SDADA4DR-64G - Sandisk 64GB eMMC 5.1 BGA-254(11.5x13), 55 CAD, very little stock and FEMDNN064G-C9A61 - Foresee 64GB eMMC 5.1 FBGA-153(11.5x13), 38 CAD, decent stock. Specs mostly same but documentation and support on sandisk will be much better, need it especially since i am not a expert in memory. Leaning towards sandisk, worth the extra cost.
 
+## Date: 2026-11-29
+
+- Worked on high level diagram, added proccessor features and IC that has been specced out until now. Will take some time for a fully finished version
+
+- SDADA4DR-64G - Sandisk 64GB eMMC is not a option cause there is no datasheet for it, very weird. No mention of the chip in sandisk or western dig. website, only available in a few retailers and all eMMC sandisk makes comes in FBGA-153 not 254 so really weird. Sticking with FEMDNN064G-C9A61 - Foresee 64GB eMMC for now, unless i can find something better.
+
+- Started work on power managment design, mapping out all the power rails needed by each IC in a seperate doc and likely going to use PCA9460B PMIC for SoC since PMIC is made for it and very good docs on how to use it, recommended by NXP. There is some stock in LCSC and price is decent.
+
+## Date: 2026-12-01
+
+- Looking into FLASH for real time domain, likely going with a SPI NOR Flash targetting about 512MB to 1GB. S25FS512SDSBHB213 512MB SPI NOR Flash from infineon cypress this is what i was originally planning, already have a few in JLC Part library. May just stick to it.
+
+- Learnt difference between cache and buffer, cache is used to make copies of data that is frequently needed and buffer is used to normalize speed difference between two components by temperorily storing the data and placing it close the component that operates at higher speed. Buffer is way faster and generally made using SRAM.
+
+- Learnt what XIP is, executing from flash straight insted of copying it into RAM and then executing. imx8ulp can do XIP.
