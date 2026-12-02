@@ -4,13 +4,14 @@
 
 | Name | PMIC Regulator | Nominal Voltage | Current Rating | Circuit Domain | Note |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| VDD1V8_CORE | BUCK 1 | 1.8V | 1A | Digital | |
-| VDD1V0_CORE | BUCK 2 | 1V | 1A | Digital | |
-| VDD1V1_DDRQX | BUCK 3 | 1.1V | 1A | Digital | |
-| VDD0V6_DDRQ | LDO 2 | 0.6V | 250 mA | Digital | |
-| VDD3V0_BAT | LDO_SVNS | 3.0V | 10 mA | Digital | |
-| VDD3V3_CORE | LDO 3 | 3.3V | 200 mA | Digital | |
-| VDD3V3_GEN | LDO 4 | 3.3V | 200 mA | Digital | |
+| VDD1V8_CORE | PCA_BUCK_1 | 1.8V | 1A | Digital | |
+| VDD1V0_CORE | PCA_BUCK_2 | 1V | 1A | Digital | |
+| VDD1V1_DDRQX | PCA_BUCK_3 | 1.1V | 1A | Digital | |
+| VDD0V6_DDRQ | PCA_LDO 2 | 0.6V | 250 mA | Digital | |
+| VDD3V0_BAT | PCA_LDO_SVNS | 3.0V | 10 mA | Digital | |
+| VDD3V3_CORE | PCA_LDO_3 | 3.3V | 200 mA | Digital | |
+| VDD3V3_SYS | PCA_LDO_4 | 3.3V | 200 mA | Digital | |
+| VDD5V0_SYS | PCA_BUCK_4 | 5V | 1A | Power | |
 
 
 ### Processor (imx8ulp):

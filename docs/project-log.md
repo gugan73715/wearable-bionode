@@ -131,3 +131,9 @@ Conventions (optional tags for findability later):
 - Learnt difference between cache and buffer, cache is used to make copies of data that is frequently needed and buffer is used to normalize speed difference between two components by temperorily storing the data and placing it close the component that operates at higher speed. Buffer is way faster and generally made using SRAM.
 
 - Learnt what XIP is, executing from flash straight insted of copying it into RAM and then executing. imx8ulp can do XIP.
+
+## Date: 2026-12-02
+
+- Some work on HLD and specced out a BMS IC with Charging and fuel gauge - MAX17335X22+T, sort of made for wearables, full protection suite with charging, little expensive and some stock in LCSC but very integrated chip. Likely using this. Only PCA9460B as PMIC, i think that will be enough but need to work a few more details.
+
+- Looked into how phones handle UVLO and still keep screen a bit on for dead battery icon, looks like the processor shuts down most systems a little before actual hardware UVLO and keep some things on until it hits hardware UVLO. Likely going to use the same software hardware cascaded UVLO.
