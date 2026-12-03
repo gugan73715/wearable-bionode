@@ -16,16 +16,22 @@ Conventions (optional tags for findability later):
 
 - [ ] Resolve circuit-domain assignment between the two boards (RF vs digital vs analog placement)
 - [ ] Read up on RF rectification into the analog sensor front end (analog CMOS, small/large signal analysis) and how to mitigate the resulting DC offset
-- [ ] Settle OS choice for V1 (vendor BSP vs other), which gates the final SoC requirements
-- [ ] Source the SoC (stock/price); likely global sourcing, not LCSC
-- [ ] Spend time on software basics given no software background, before Linux bring-up
-- [ ] Source RAM: LPDDR4x, 1-2GB; currently expensive with almost no stock
-- [ ] Finish the 2026-11-20 SoC decision entry (details cut off)
+- [ ] Settle OS choice for V1 (NXP vendor BSP vs alternatives) and learn how to calculate OS compute and memory requirements for i.MX 8ULP
+- [ ] Decide between CMSIS-DSP on M33F vs using the dedicated DSP core
+- [ ] Source and finalize LPDDR4x RAM (1 to 2 GB; shortlisted `W66DP2RQ`, `K4F8E3S4HD`, and `K4U6E3S4AA-MGCL`; currently expensive with scarce stock)
+- [ ] Find an ~1.8" AMOLED MIPI-DSI touchscreen display with official NXP Linux DRM and touch driver support for i.MX 8ULP (`DMGXO0178X3CA` / `ICNA3311` lacks Linux DRM support)
+- [ ] Finalize AP eMMC storage (`FEMDNN064G-C9A61` 64 GB eMMC 5.1 tentatively selected; revisit once OS requirements are finalized) and RT-domain SPI NOR Flash (leaning toward `S25FS512SDSBHB213`, 512 MB)
+- [ ] Finish the High-Level Diagram (HLD) as remaining ICs are finalized
+- [ ] Finish mapping all IC power rails and load currents in `docs/hardware/PMIC.md`, confirm a single `PCA9460B` PMIC is sufficient, and finalize `MAX17335X22+T` BMS/charger and software/hardware cascaded UVLO details
+- [ ] Spend time on software and embedded Linux basics given no software background, before Linux bring-up
 
 <details>
 <summary>Closed Action Items (click to expand)</summary>
 
-- [x] <finished item> (yyyy-mm-dd, one-line resolution or 'dropped: reason')
+- [x] Select and verify sourcing for the SoC (2026-11-20, chose `MIMX8UD5DVK08SC` NXP i.MX 8ULP via JLC global sourcing)
+- [x] Finish the 2026-11-20 SoC decision entry (2026-11-20, completed `MIMX8UD5DVK08SC` decision and sourcing details)
+- [x] Evaluate SanDisk `SDADA4DR-64G` 64 GB eMMC option (2026-11-29, dropped: no official datasheet or SanDisk/WD documentation; sticking with Foresee `FEMDNN064G-C9A61` for now)
+- [x] Spec BMS, charger, and fuel gauge IC (2026-12-02, selected `MAX17335X22+T` for integrated protection, charging, and fuel gauge)
 
 </details>
 
