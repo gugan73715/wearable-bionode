@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36">
   <diagram name="Page-1" id="CBl6GuvdJ9SK1baWPvYd">
-    <mxGraphModel dx="327" dy="195" grid="1" gridSize="10" guides="0" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#ffffff" math="0" shadow="0">
+    <mxGraphModel dx="899" dy="638" grid="1" gridSize="10" guides="0" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -54,22 +54,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="eroszRtAwOHyx4oIQ_r--19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="BMS with CHG / Fuel Gauge&lt;br&gt;(MAX17335)" vertex="1">
-          <mxGeometry height="77" width="98" x="1550" y="1170" as="geometry" />
-        </mxCell>
-        <mxCell id="eroszRtAwOHyx4oIQ_r--77" edge="1" parent="1" source="eroszRtAwOHyx4oIQ_r--21" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;elbow=vertical;exitX=0;exitY=0.5;exitDx=0;exitDy=0;">
-          <mxGeometry relative="1" x="0.0927" as="geometry">
-            <Array as="points">
-              <mxPoint x="2008" y="1362" />
-              <mxPoint x="2035" y="1336" />
-            </Array>
-            <mxPoint x="2064" y="1336.0714285714284" as="sourcePoint" />
-            <mxPoint x="2545" y="1418.67" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="eroszRtAwOHyx4oIQ_r--78" connectable="0" parent="eroszRtAwOHyx4oIQ_r--77" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="2.8V&amp;nbsp;&lt;div&gt;UVLO&lt;/div&gt;" vertex="1">
-          <mxGeometry relative="1" x="-0.0316" y="1" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
+          <mxGeometry height="77" width="98" x="1380" y="1170" as="geometry" />
         </mxCell>
         <mxCell id="eroszRtAwOHyx4oIQ_r--80" edge="1" parent="1" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.665;entryY=0.983;entryDx=0;entryDy=0;entryPerimeter=0;">
           <mxGeometry relative="1" as="geometry">
@@ -80,18 +65,18 @@
             <mxPoint x="2817.7" y="1188" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="vEdlxCq0vVzEuJBlY6MA-25" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="eroszRtAwOHyx4oIQ_r--33">
+        <mxCell id="vEdlxCq0vVzEuJBlY6MA-25" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="2794.7" y="1211" />
               <mxPoint x="2656.7" y="1211" />
             </Array>
             <mxPoint x="2794.7000000000007" y="1368.0000000000002" as="sourcePoint" />
-            <mxPoint x="2733.7" y="1190" as="targetPoint" />
+            <mxPoint x="2656.7" y="1188" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="eroszRtAwOHyx4oIQ_r--21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="1s lipo (150 - 200mAh) - 2 pin JST" vertex="1">
-          <mxGeometry height="60" width="121" x="2714.7" y="1366" as="geometry" />
+        <mxCell id="eroszRtAwOHyx4oIQ_r--21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="1s lipo (500 - 800mAh) - 2 pin JST" vertex="1">
+          <mxGeometry height="60" width="121" x="1230" y="1180" as="geometry" />
         </mxCell>
         <mxCell id="eroszRtAwOHyx4oIQ_r--81" edge="1" parent="1" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;">
           <mxGeometry relative="1" as="geometry">
@@ -104,8 +89,8 @@
             <mxPoint x="1" y="7" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="eroszRtAwOHyx4oIQ_r--22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="PMOLED Boost IC -TPS61046YFFR" vertex="1">
-          <mxGeometry height="60" width="120" x="2718.7" y="1128" as="geometry" />
+        <mxCell id="eroszRtAwOHyx4oIQ_r--22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="5V Boost IC -TPS610333DRLR" vertex="1">
+          <mxGeometry height="60" width="110" x="1520" y="1300" as="geometry" />
         </mxCell>
         <mxCell id="eroszRtAwOHyx4oIQ_r--23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="RED/IR LED -&lt;div&gt;SFH_7015&lt;/div&gt;" vertex="1">
           <mxGeometry height="60" width="116" x="301" y="1697" as="geometry" />
@@ -187,8 +172,9 @@
         <mxCell id="eroszRtAwOHyx4oIQ_r--32" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Pi Filter with 2 Ohm Dampening resistors (-38.8dB@2.4Ghz, +6dB resonance peak) LTspice validated" vertex="1">
           <mxGeometry height="120" width="126.5" x="299" y="1460" as="geometry" />
         </mxCell>
-        <mxCell id="eroszRtAwOHyx4oIQ_r--104" edge="1" parent="1" source="eroszRtAwOHyx4oIQ_r--33" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;elbow=horizontal;">
+        <mxCell id="eroszRtAwOHyx4oIQ_r--104" edge="1" parent="1" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;elbow=horizontal;">
           <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2609.7" y="1158" as="sourcePoint" />
             <mxPoint x="2540.95" y="1158" as="targetPoint" />
           </mxGeometry>
         </mxCell>
@@ -196,9 +182,6 @@
           <mxGeometry relative="1" x="0.3115" as="geometry">
             <mxPoint x="2" y="-17" as="offset" />
           </mxGeometry>
-        </mxCell>
-        <mxCell id="eroszRtAwOHyx4oIQ_r--33" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Fuel Gauge -&lt;div&gt;BQ27426YZFR&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="60" width="94" x="2609.7" y="1128" as="geometry" />
         </mxCell>
         <mxCell id="eroszRtAwOHyx4oIQ_r--49" edge="1" parent="1" source="eroszRtAwOHyx4oIQ_r--25" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.779;entryY=1.005;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryPerimeter=0;" target="eroszRtAwOHyx4oIQ_r--11">
           <mxGeometry relative="1" as="geometry">
@@ -266,9 +249,10 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="eroszRtAwOHyx4oIQ_r--108" edge="1" parent="1" source="eroszRtAwOHyx4oIQ_r--17" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;">
+        <mxCell id="eroszRtAwOHyx4oIQ_r--108" edge="1" parent="1" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="2491.74" y="1064.35" as="targetPoint" />
+            <mxPoint x="2624.7" y="1061.65" as="sourcePoint" />
+            <mxPoint x="2491.74" y="1060" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="eroszRtAwOHyx4oIQ_r--109" connectable="0" parent="eroszRtAwOHyx4oIQ_r--108" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="SPI" vertex="1">

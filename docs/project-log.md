@@ -22,7 +22,8 @@ Conventions (optional tags for findability later):
 - [ ] Find an ~1.8" AMOLED MIPI-DSI touchscreen display with official NXP Linux DRM and touch driver support for i.MX 8ULP (`DMGXO0178X3CA` / `ICNA3311` lacks Linux DRM support)
 - [ ] Finalize AP eMMC storage (`FEMDNN064G-C9A61` 64 GB eMMC 5.1 tentatively selected; revisit once OS requirements are finalized) and RT-domain SPI NOR Flash (leaning toward `S25FS512SDSBHB213`, 512 MB)
 - [ ] Finish the High-Level Diagram (HLD) as remaining ICs are finalized
-- [ ] Finish mapping all IC power rails and load currents in `docs/hardware/PMIC.md`, confirm a single `PCA9460B` PMIC is sufficient, and finalize `MAX17335X22+T` BMS/charger and software/hardware cascaded UVLO details
+- [ ] Finish mapping all IC power rails and load currents in `docs/hardware/power-managment.md`, confirm a single `PCA9460B` PMIC is sufficient, and finalize `MAX17335X22+T` BMS/charger and software/hardware cascaded UVLO details
+- [ ] Design `VSYS` active discharge / bleed circuit for `PCA9460BUKZ` (A1 silicon errata `ES_PCA9460` ER1: ensure `VSYS` < 200 mV before power-up with low standby drain and no back-feeding)
 - [ ] Spend time on software and embedded Linux basics given no software background, before Linux bring-up
 
 <details>
@@ -143,3 +144,7 @@ Conventions (optional tags for findability later):
 - Some work on HLD and specced out a BMS IC with Charging and fuel gauge - MAX17335X22+T, sort of made for wearables, full protection suite with charging, little expensive and some stock in LCSC but very integrated chip. Likely using this. Only PCA9460B as PMIC, i think that will be enough but need to work a few more details.
 
 - Looked into how phones handle UVLO and still keep screen a bit on for dead battery icon, looks like the processor shuts down most systems a little before actual hardware UVLO and keep some things on until it hits hardware UVLO. Likely going to use the same software hardware cascaded UVLO.
+
+## Date: 2026-12-03
+
+- **Important / Decision:** In case of power cycle / dead battery, `VSYS` must drop below **200 mV** before power is reapplied via USB Charging, otherwise the internal `VINT` LDO can fail to initialize and stall power-up. It is a edge case, since this only a problem if the user plugs in charging almost immediately after UVLO gets triggered. A2 silicon (`PCA9460BAUKZ`) is out of stock everywhere (even JLC global sourcing), going to add a `VSYS` active discharge / bleed path. I will try to keep leakage current to minimmum while balancing low discharge time. Also need to make sure something else like a pull up is not leaking current into VSYS and holding the voltage up
