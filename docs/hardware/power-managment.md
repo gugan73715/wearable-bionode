@@ -16,7 +16,7 @@
 | VDD3V0_BAT | PCA_LDO_SVNS | VBAT (Internal) | 3.0V | 10 mA | Digital | |
 | VDD3V3_SYS | PCA_LDO_2 | VDD5V0_SYS | 3.3V | 250 mA | Digital | |
 | VDD3V3_eMMC | PCA_LDO_3 | VDD5V0_SYS | 3.3V | 250 mA | Digital | |
-| VDD5V0_SYS | TPS_BOOST | VBAT | 5V | ~1A | Power / Analog | TPS_BOOST needs to be enabled before PMIC_ON_REQ asserts high (PMIC Power sequencing starts), since LDO2 (T9) and LDO3 (T12) input power is VDD5V0_SYS.|
+| VDD5V2_SYS | TPS_BOOST | VBAT | 5.2V | ~1A | Power / Analog | TPS_BOOST needs to be enabled before PMIC_ON_REQ asserts high (PMIC Power sequencing starts), since LDO2 (T9) and LDO3 (T12) input power is VDD5V0_SYS.|
 
 
 - **PCA9460BUKZ (A1 Silicon) Errata (`ES_PCA9460`, ER1):** In case of power cycle / dead battery, `VSYS` must drop below **200 mV** before power is reapplied via USB Charging, otherwise the internal `VINT` LDO can fail to initialize and stall power-up. It is a edge case, since this only a problem if the user plugs in charging almost immediately after UVLO gets triggered. A2 silicon (`PCA9460BAUKZ`) is out of stock everywhere (even JLC global sourcing), going to add a `VSYS` active discharge / bleed path. I will try to keep leakage current to minimmum while balancing low discharge time. Also need to make sure something else like a pull up is not leaking current into VSYS and holding the voltage up
