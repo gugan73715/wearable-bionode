@@ -37,8 +37,8 @@
 | `VDD_DDR_PLL` | DDR PLL 1.0V supply | 0.7 ~ 1.1V | | VDD1V0_A35 | |
 | `VDD_DIG0` | RTD supply | 0.7 ~ 1.15V | | VDD1V0_M33 | |
 | `VDD_DIG1` | APD supply | 0.7 ~ 1.15V | | VDD1V0_A35 | |
-| `VDD_DIG2` | AVD supply | 0.7 ~ 1.15V | | VDD1V0_A35 | |
-| `VDD_DSI11` | MIPI DSI 1.0V supply | 1.0V | | VDD1V0_A35 | |
+| `VDD_DIG2` | AVD supply | 0.7 ~ 1.15V | | VDD1V0_M33 | Deviates from default rail mapping to support tiered display (M33 driving display while A35 is off) |
+| `VDD_DSI11` | MIPI DSI 1.0V supply | 1.0V | | VDD1V0_M33 | Deviates from default rail mapping to support tiered display (M33 driving display while A35 is off) |
 | `VDD_DSI18` | MIPI DSI 1.8V analog supply | 1.8V | | VDD1V8_SYS | Power gated via PCA_LSW3 |
 | `VDD_FUSE18` | Fuses 1.8V supply | 1.8V | | VDD1V8_SYS | |
 | `VDD_PLL18_0` | 1.8V supply to FRO, RTD PLL0, RTD PLL1 | 1.8V | | VDD1V8_SYS| |
