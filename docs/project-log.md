@@ -200,3 +200,15 @@ Conventions (optional tags for findability later):
 - **Important / Decision:** Worked through the tiered display power architecture and documented it in `docs/hardware/tiered-display-power.md`. Under the default PCA9460 power tree for i.MX 8ULP, `VDD_DIG2` (LPAV domain) and `VDD_DSI11` (must be shorted to `VDD_DIG2` when used) are powered off the A35/APD 1.0 V buck, which would break the always-on M33 display tier since you could not drive MIPI-DSI without waking Linux. Re-homed `VDD_DIG2` and `VDD_DSI11` to the M33/RTD 1.0 V buck (`VDD1V0_M33`) in `docs/hardware/power-managment.md` as a deliberate deviation from the default mapping. LPAV is documented to work with either RTD or APD and has internal per-block switches (`PS7` to `PS13`), so the heavy blocks (3D GPU, Hi-Fi4, DDR controller if framebuffer fits in Display SRAM, MIPI CSI) can stay gated off while M33 drives MIPI-DSI (`PS11` + `PS13`, noting `GPU2D` shares `PS13`).
 
 - **Important:** While pulling the Section 4.3.1 power-on sequencing rules from the i.MX 8ULP datasheet for the tiered display doc, caught a constraint that still needs sorting out: `VDD_DIG2` must be powered together with `VDD_DDR_PLL` and kept at the same voltage level during operation, and `VDDQX_AO`/`VDDQX` must come up together with or after them. `VDD_DDR_PLL` is still sitting on `VDD1V0_A35` in `docs/hardware/power-managment.md`, so I need to reconcile that rail next before locking the power tree, and validate M33-only MIPI-DSI bring-up on an 8ULP EVK before board layout.
+
+## Date: 2026-12-11
+
+- Confirmed that 64MB NOR flash is more than enough for RTD, zephyr only needs couple of MB.
+
+- Added display and memory architecture docs, mapping out tiered display plan and spending some time on memory architecture of i.MX8ULP. Reference manual is very detailed
+
+- Confirmed that LPAV can access the SSRAM which we can be used as framebuffer memory and run the display without LPDDR.
+
+- Calculated headroom left for RTD and other LPAV blocks if displays fully runs using internal SSRAM, seems good headroom.
+
+- Still need to confirm TRDC and XRDC defualt config post boot to confirm whether i need to reconfigure TRDC to give LPAV access to SSRAM.
