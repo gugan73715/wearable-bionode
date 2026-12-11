@@ -152,9 +152,42 @@ Conventions (optional tags for findability later):
 
 - **Important / Decision:** In case of power cycle / dead battery, `VSYS` must drop below **200 mV** before power is reapplied via USB Charging, otherwise the internal `VINT` LDO can fail to initialize and stall power-up. It is a edge case, since this only a problem if the user plugs in charging almost immediately after UVLO gets triggered. A2 silicon (`PCA9460BAUKZ`) is out of stock everywhere (even JLC global sourcing), going to add a `VSYS` active discharge / bleed path. I will try to keep leakage current to minimmum while balancing low discharge time. Also need to make sure something else like a pull up is not leaking current into VSYS and holding the voltage up
 
+- Replaced `PMIC.md` with `docs/hardware/power-managment.md` and mapped out the main power rail table (`PCA9460BUKZ` bucks/LDOs plus `TPS610333DRLR` 5 V boost) along with most of the i.MX 8ULP processor supply pins (load currents still need to be filled in).
+
+- Updated the HLD, looked through some lipo options, ideally need unprotected cell and seems like we can get a 500-750 mAh lipo of around 40 * 40mm size but sourcing is very difficult, need spedn some time on it.
+
+- **Decision:** Going with MAX17335 replacing the standalone `BQ27426YZFR` fuel gauge and `MAX77654` PMIC, it takes care of BMS, fuel gauge and charging for the Lipo. Main PMIC is just PCA9460 plus `TPS610333DRLR` 5V boost for any 5V needs and supply for 3V3 rails so we can do 2.8V UVLO
+
+## Date: 2026-12-04
+
+- Big HLD update: swapped out the old 1.3" PMOLED (`SH1107`) for the 1.7" MIPI AMOLED with touch (`DMGXO0178X3CA*`) on 1-lane MIPI-DSI, added bus labels (`LPDDR4x`, `eMMC 5.1`, `QSPI (FlexSPI)`), added `PCA9460BUKZ` PMIC block details, and drew out the power rail connections (`VBAT`, `VSYS_IN`, `VDD5V0_SYS`, `VDD1V8_SYS`, `VDD1V0_M33`, `VDD1V0_A35`, `VDD1V1_DDRQX`, `VDD0V6_DDRQ`, `VDD3V3_SYS`, `VDD3V3_eMMC`, `VDD3V0_BAT`) between the BMS, boost, PMIC, and i.MX 8ULP.
+
+## Date: 2026-12-07
+
+- Swapped the old Pi filter block on the sensor board to a 5 V 300 mA ultra-low-noise LDO (`TPS7A2050PDQNR`) fed from the 5.2 V boost rail so the analog front end gets a clean 5 V rail. 
+**Learning Lesson:** Avoid ferrite beads as much as possible, if you need a clean rail for sensitive applications then just use a dedicated low noise LDO, TI has a good series. A clean source is better than a filtered rail.
+
+- Updated the boost rail from 5.0 V to 5.2 V by changing boost IC to `TPS61020DRC`, 5.2 V 0.7 A cause the previous one only had either 4.8V or 5.5V version. Need atleast 5.15V for the low noise LDO and 5.5V is max limit for a few chips so not preferred.
+
+- **Decision:** Changed the bipolar EDA/GSR AFE on the HLD from `MAX30001` to `AD5940BCBZ-RL7`, and added an EDA-on-smartwatches reference article under `reference-resources/`.
+
+- Starting search for a WiFi / BLE IC, ideally from NXP and made for i.MX8, two major options are `IW610` and `IW612`, looks okay but need to spend soem time it.
+
+- Found a very beutiful open source i.MX8 SoM `Pi.MX8` reference design. Reading up on it, will use it in my design.
+
+- Cleaned up the GNSS front-end blocks and wired 4-pin magnetic pogo pins (`VBUS`, `D+`, `D-`, `GND`) to `USB0` on the HLD.
+
+## Date: 2026-12-09
+
+- Added the datasheets for Samsung `K4U6E3S4AA-MGCL` (2 GB LPDDR4x) and Foresee `FEMDNN064G-C9A61` (64 GB eMMC 5.1) into `docs/hardware/external/docs-critical/`. Likely using them but not fully confirmed.
+
+- Looked into antenna options for all RF things, easiest implementation will be chip antenna but it is very sensitive to tuning and effeincy is avg, looks apple uses antenna etched into its chassis, very cool. Considering flex antennas. Need to spend some time on these.
+
+- Major HLD cleanup and additions: added the NXP `IW610BUK/A1ZDIZ` (2.4 GHz Wi-Fi 6 / BLE) combo IC (Prelimenary, not locked) on `USB1` with external SAW filter and 2.4 GHz passive chip/flex antenna (replacing the old BLE-only antenna block), wired power rails (`VDD1V8_SYS`, `VDD3V3_SYS`, `VDD1V1_DDRQX`, `VDD0V6_DDRQ`) to the SDRAM, eMMC, and display blocks.
+
 ## Date: 2026-12-10
 
-- Put together a proper V1 vs V2 scope doc (`docs/scope.md`) with both subsystem scope and consumer-facing feature scope so I stop letting V2 polish creep into V1. V1 is strictly a functional AP-class dev/bring-up build (unsealed), and V2 is the sealed consumer wearable with wireless charging, custom Yocto image, ML, and full Wi-Fi. Added links to the new docs from `README.md`.
+- Put together a proper V1 vs V2 scope doc (`docs/scope.md`) with both subsystem scope and consumer-facing feature scope so I have clear seperation of what is in V1 and what in V2. V1 is strictly a functional AP-class dev/bring-up build (unsealed), and V2 is the sealed consumer wearable with wireless charging, custom Yocto image, ML, and full Wi-Fi. Added links to the new docs from `README.md`.
 
 - **Decision:** Locked in the memory and storage parts for V1: Samsung `K4U6E3S4AA-MGCL` (2 GB LPDDR4x) for RAM, Foresee `FEMDNN064G-C9A61` (64 GB eMMC 5.1) for AP storage, and `S25FS512SDSBHB213` for RT-domain QSPI NOR Flash (it is 512 Mbit / 64 MB, fixing my earlier 512 MB note).
 
