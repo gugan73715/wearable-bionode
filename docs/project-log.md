@@ -14,15 +14,15 @@ Conventions (optional tags for findability later):
 
 ## Open Action Items
 
-- [ ] Resolve circuit-domain assignment between the two boards (RF vs digital vs analog placement)
+- [ ] Resolve circuit-domain assignment between the two boards (RF vs digital vs analog placement, in progress)
 - [ ] Read up on RF rectification into the analog sensor front end (analog CMOS, small/large signal analysis) and how to mitigate the resulting DC offset
 - [ ] Settle OS choice for V1 (NXP vendor BSP vs alternatives) and learn how to calculate OS compute and memory requirements for i.MX 8ULP
-- [ ] Decide between CMSIS-DSP on M33F vs using the dedicated DSP core
-- [ ] Source and finalize LPDDR4x RAM (1 to 2 GB; shortlisted `W66DP2RQ`, `K4F8E3S4HD`, and `K4U6E3S4AA-MGCL`; currently expensive with scarce stock)
-- [ ] Find an ~1.8" AMOLED MIPI-DSI touchscreen display with official NXP Linux DRM and touch driver support for i.MX 8ULP (`DMGXO0178X3CA` / `ICNA3311` lacks Linux DRM support)
-- [ ] Finalize AP eMMC storage (`FEMDNN064G-C9A61` 64 GB eMMC 5.1 tentatively selected; revisit once OS requirements are finalized) and RT-domain SPI NOR Flash (leaning toward `S25FS512SDSBHB213`, 512 MB)
-- [ ] Finish the High-Level Diagram (HLD) as remaining ICs are finalized
-- [ ] Finish mapping all IC power rails and load currents in `docs/hardware/power-managment.md`, confirm a single `PCA9460B` PMIC is sufficient, and finalize `MAX17335X22+T` BMS/charger and software/hardware cascaded UVLO details
+- [ ] Find an ~1.8" AMOLED MIPI-DSI touchscreen display with official NXP Linux DRM and touch driver support for i.MX 8ULP (`DMGXO0178X3CA` / `ICNA3311` lacks official Linux DRM support, still kept as an option)
+- [ ] Reconcile `VDD_DDR_PLL` (currently on `VDD1V0_A35`) and `VDDQX_AO`/`VDDQX` sequencing and voltage-tracking rules with `VDD_DIG2` moving to `VDD1V0_M33` (i.MX 8ULP datasheet Section 4.3.1)
+- [ ] Validate tiered display on an i.MX 8ULP EVK: bring up MIPI-DSI from M33 with A35/APD powered down, verify minimal LPAV switches (`PS11` + `PS13`), Display SRAM framebuffer vs DDR gating, RTD panel control, and `PCA_BUCK_2` current/noise
+- [ ] Simplify Sensor PCB electrode protection to ESD-only for V1 (defib protection deferred to V2) and update the HLD from magnetic pogo pins to direct USB-C
+- [ ] Finish the High-Level Diagram (HLD) as remaining ICs are finalized (dual-band LoRa RF paths on `LR1121` upcoming after processor)
+- [ ] Finish mapping remaining IC load currents in `docs/hardware/power-managment.md` (mostly done), confirm a single `PCA9460B` PMIC is sufficient, reconcile the 5.2 V boost IC (`TPS610333DRLR` vs `TPS61020DRC`), and finalize `MAX17335X22+T` BMS/charger and software/hardware cascaded UVLO details
 - [ ] Design `VSYS` active discharge / bleed circuit for `PCA9460BUKZ` (A1 silicon errata `ES_PCA9460` ER1: ensure `VSYS` < 200 mV before power-up with low standby drain and no back-feeding)
 - [ ] Spend time on software and embedded Linux basics given no software background, before Linux bring-up
 
@@ -33,6 +33,9 @@ Conventions (optional tags for findability later):
 - [x] Finish the 2026-11-20 SoC decision entry (2026-11-20, completed `MIMX8UD5DVK08SC` decision and sourcing details)
 - [x] Evaluate SanDisk `SDADA4DR-64G` 64 GB eMMC option (2026-11-29, dropped: no official datasheet or SanDisk/WD documentation; sticking with Foresee `FEMDNN064G-C9A61` for now)
 - [x] Spec BMS, charger, and fuel gauge IC (2026-12-02, selected `MAX17335X22+T` for integrated protection, charging, and fuel gauge)
+- [x] Source and finalize LPDDR4x RAM (2026-12-10, locked in Samsung `K4U6E3S4AA-MGCL`, 2 GB LPDDR4x)
+- [x] Finalize AP eMMC storage and RT-domain SPI NOR Flash (2026-12-10, locked in Foresee `FEMDNN064G-C9A61` 64 GB eMMC 5.1 and `S25FS512SDSBHB213` 512 Mbit QSPI NOR Flash)
+- [x] Decide between CMSIS-DSP on M33F vs using the dedicated DSP core (2026-12-10, starting V1 bring-up and testing with CMSIS-DSP on M33F, will test the dedicated DSP core later in V1)
 
 </details>
 
@@ -148,3 +151,19 @@ Conventions (optional tags for findability later):
 ## Date: 2026-12-03
 
 - **Important / Decision:** In case of power cycle / dead battery, `VSYS` must drop below **200 mV** before power is reapplied via USB Charging, otherwise the internal `VINT` LDO can fail to initialize and stall power-up. It is a edge case, since this only a problem if the user plugs in charging almost immediately after UVLO gets triggered. A2 silicon (`PCA9460BAUKZ`) is out of stock everywhere (even JLC global sourcing), going to add a `VSYS` active discharge / bleed path. I will try to keep leakage current to minimmum while balancing low discharge time. Also need to make sure something else like a pull up is not leaking current into VSYS and holding the voltage up
+
+## Date: 2026-12-10
+
+- Put together a proper V1 vs V2 scope doc (`docs/scope.md`) with both subsystem scope and consumer-facing feature scope so I stop letting V2 polish creep into V1. V1 is strictly a functional AP-class dev/bring-up build (unsealed), and V2 is the sealed consumer wearable with wireless charging, custom Yocto image, ML, and full Wi-Fi. Added links to the new docs from `README.md`.
+
+- **Decision:** Locked in the memory and storage parts for V1: Samsung `K4U6E3S4AA-MGCL` (2 GB LPDDR4x) for RAM, Foresee `FEMDNN064G-C9A61` (64 GB eMMC 5.1) for AP storage, and `S25FS512SDSBHB213` for RT-domain QSPI NOR Flash (it is 512 Mbit / 64 MB, fixing my earlier 512 MB note).
+
+- **Decision:** Cut a few things out of V1 to keep bring-up realistic:
+  - Going with a direct USB-C connector in V1 instead of magnetic pogo pins (pogo dock adds cost and mechanical complexity, and V1 is not sealed anyway). V2 removes user-facing USB-C for wireless charging while keeping internal wired recovery.
+  - Dropping defibrillation protection from V1; going with general ESD protection only on the electrode inputs and pushing staged defib protection to V2.
+  - Wi-Fi on `IW610` will be tested in V1, but getting it fully working is not a V1 milestone.
+  - Initial DSP bring-up and testing will use CMSIS-DSP on the M33F; will still test out the dedicated DSP core later in V1.
+
+- **Important / Decision:** Worked through the tiered display power architecture and documented it in `docs/hardware/tiered-display-power.md`. Under the default PCA9460 power tree for i.MX 8ULP, `VDD_DIG2` (LPAV domain) and `VDD_DSI11` (must be shorted to `VDD_DIG2` when used) are powered off the A35/APD 1.0 V buck, which would break the always-on M33 display tier since you could not drive MIPI-DSI without waking Linux. Re-homed `VDD_DIG2` and `VDD_DSI11` to the M33/RTD 1.0 V buck (`VDD1V0_M33`) in `docs/hardware/power-managment.md` as a deliberate deviation from the default mapping. LPAV is documented to work with either RTD or APD and has internal per-block switches (`PS7` to `PS13`), so the heavy blocks (3D GPU, Hi-Fi4, DDR controller if framebuffer fits in Display SRAM, MIPI CSI) can stay gated off while M33 drives MIPI-DSI (`PS11` + `PS13`, noting `GPU2D` shares `PS13`).
+
+- **Important:** While pulling the Section 4.3.1 power-on sequencing rules from the i.MX 8ULP datasheet for the tiered display doc, caught a constraint that still needs sorting out: `VDD_DIG2` must be powered together with `VDD_DDR_PLL` and kept at the same voltage level during operation, and `VDDQX_AO`/`VDDQX` must come up together with or after them. `VDD_DDR_PLL` is still sitting on `VDD1V0_A35` in `docs/hardware/power-managment.md`, so I need to reconcile that rail next before locking the power tree, and validate M33-only MIPI-DSI bring-up on an 8ULP EVK before board layout.
