@@ -7,34 +7,53 @@ Capture as you work. Reasoning and lessons inline are the point, not rigid struc
 **Maintainer:** Gugan Sivakumar     
 **Started:** 2026-11-13 (log started; project predates this)    
 
-Conventions (optional tags for findability later):   
-- **Important:** flag a technical insight or lesson worth finding again.    
-- **Decision:** a choice made (part, approach, value) with the reasoning.    
-- **Mistake:** something done wrong and the correction, so it is not repeated.    
+Conventions (optional tags for findability later):
+
+- **Important:** flag a technical insight or lesson worth finding again.
+
+- **Decision:** a choice made (part, approach, value) with the reasoning.
+
+- **Mistake:** something done wrong and the correction, so it is not repeated.
 
 ## Open Action Items
 
 - [ ] Resolve circuit-domain assignment between the two boards (RF vs digital vs analog placement, in progress)
+
 - [ ] Read up on RF rectification into the analog sensor front end (analog CMOS, small/large signal analysis) and how to mitigate the resulting DC offset
+
 - [ ] Settle OS choice for V1 (NXP vendor BSP vs alternatives) and learn how to calculate OS compute and memory requirements for i.MX 8ULP
+
 - [ ] Find an ~1.8" AMOLED MIPI-DSI touchscreen display with official NXP Linux DRM and touch driver support for i.MX 8ULP (`DMGXO0178X3CA` / `ICNA3311` lacks official Linux DRM support, still kept as an option)
+
 - [ ] Reconcile `VDD_DDR_PLL` (currently on `VDD1V0_A35`) and `VDDQX_AO`/`VDDQX` sequencing and voltage-tracking rules with `VDD_DIG2` moving to `VDD1V0_M33` (i.MX 8ULP datasheet Section 4.3.1)
+
 - [ ] Validate tiered display on an i.MX 8ULP EVK: bring up MIPI-DSI from M33 with A35/APD powered down, verify minimal LPAV switches (`PS11` + `PS13`), Display SRAM framebuffer vs DDR gating, RTD panel control, and `PCA_BUCK_2` current/noise
+
 - [ ] Simplify Sensor PCB electrode protection to ESD-only for V1 (defib protection deferred to V2) and update the HLD from magnetic pogo pins to direct USB-C
+
 - [ ] Finish the High-Level Diagram (HLD) as remaining ICs are finalized (dual-band LoRa RF paths on `LR1121` upcoming after processor)
+
 - [ ] Finish mapping remaining IC load currents in `docs/hardware/power-managment.md` (mostly done), confirm a single `PCA9460B` PMIC is sufficient, reconcile the 5.2 V boost IC (`TPS610333DRLR` vs `TPS61020DRC`), and finalize `MAX17335X22+T` BMS/charger and software/hardware cascaded UVLO details
+
 - [ ] Design `VSYS` active discharge / bleed circuit for `PCA9460BUKZ` (A1 silicon errata `ES_PCA9460` ER1: ensure `VSYS` < 200 mV before power-up with low standby drain and no back-feeding)
+
 - [ ] Spend time on software and embedded Linux basics given no software background, before Linux bring-up
 
 <details>
 <summary>Closed Action Items (click to expand)</summary>
 
 - [x] Select and verify sourcing for the SoC (2026-11-20, chose `MIMX8UD5DVK08SC` NXP i.MX 8ULP via JLC global sourcing)
+
 - [x] Finish the 2026-11-20 SoC decision entry (2026-11-20, completed `MIMX8UD5DVK08SC` decision and sourcing details)
+
 - [x] Evaluate SanDisk `SDADA4DR-64G` 64 GB eMMC option (2026-11-29, dropped: no official datasheet or SanDisk/WD documentation; sticking with Foresee `FEMDNN064G-C9A61` for now)
+
 - [x] Spec BMS, charger, and fuel gauge IC (2026-12-02, selected `MAX17335X22+T` for integrated protection, charging, and fuel gauge)
+
 - [x] Source and finalize LPDDR4x RAM (2026-12-10, locked in Samsung `K4U6E3S4AA-MGCL`, 2 GB LPDDR4x)
+
 - [x] Finalize AP eMMC storage and RT-domain SPI NOR Flash (2026-12-10, locked in Foresee `FEMDNN064G-C9A61` 64 GB eMMC 5.1 and `S25FS512SDSBHB213` 512 Mbit QSPI NOR Flash)
+
 - [x] Decide between CMSIS-DSP on M33F vs using the dedicated DSP core (2026-12-10, starting V1 bring-up and testing with CMSIS-DSP on M33F, will test the dedicated DSP core later in V1)
 
 </details>
@@ -42,14 +61,23 @@ Conventions (optional tags for findability later):
 ## Context (pre-revamp architecture, for reference)
 
 - MCU-only design: a single nRF (Nordic) microcontroller running everything in the real-time domain, no operating system
+
 - RTOS/bare-metal firmware on Zephyr/nRF Connect SDK, with devicetree, SMF state machine, and zbus messaging as early priorities
+
 - Biosignal sensing suite: 24-bit ECG/EMG, optical PPG/SpO2/HR, EDA, body temperature, and motion (IMU), with IMU-driven motion-artifact cancellation on the sensitive channels
+
 - Staged ESD/defibrillation electrode protection: GDT coarse clamp, leakage-limiting series R, bidirectional TVS fine clamp
+
 - Ag/AgCl electrode electrochemistry underpinning the sensing front end
+
 - Extensive LTspice work on supply/reference filtering, PDN design, and the protection network
+
 - Three co-located radios (BLE, GNSS, dual-band LoRa including S-band satellite), each with per-band SAW filtering and LC matching, time-multiplexed for coexistence
+
 - Emergency beacon: anomaly detection, GNSS self-location, and tiered alerting (BLE-to-phone relay, terrestrial LoRa, satellite fallback)
+
 - Miniaturized wrist wearable on a dense mixed-signal board, two-board compute/sensor split joined by a mezzanine connector
+
 - Personal passion project, pursued for learning and the engineering challenge, designed as if for commercialization as good practice
 
 ## Date: 2026-11-13 (Revamp Day)

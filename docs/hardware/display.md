@@ -5,13 +5,21 @@
 ## Requirements
 
 - Size less than 40 mm x 40 mm
+
 - MIPI-DSI interface
+
 - AMOLED for quality and low power
+
 - Integrated touch sensor
+
 - Integrated display driver
+
 - Low MOQ sourceable
+
 - Made for wearables
+
 - Cost < 70 CAD
+
 - **Nice to have:** i.MX 8ULP Linux driver support for touch and display driver IC
 
 ## Candidates
@@ -37,6 +45,7 @@ Specs verified from `docs/hardware/external/docs-critical/DMGXO0178X3CA_Datashee
 | Power-on sequence | `VDDI` on -> `VCI` on (`Ton1` > 0 us) -> `RESX` high (`T2` >= 10 ms) -> first MIPI command (`T3` >= 10 ms) -> `SLPOUT` -> `DISP ON` (`T4` >= 60 ms) |
 
 - **Fit against requirements:** Meets size (30.6 x 37.99 mm < 40 x 40 mm), 1-lane MIPI-DSI, AMOLED, integrated on-cell touch, integrated display driver, wearable form factor, and low MOQ availability from DisplayModule.
+
 - **Driver status:** `ICNA3311` (`CO5300`) has Zephyr driver support (good fit for the M33/RTD domain), but lacks official NXP Linux DRM and `CHSC5816` touch drivers for i.MX 8ULP (would require custom Linux driver work).
 
 *(Additional candidates with official NXP i.MX 8ULP Linux DRM/touch support TBD.)*
@@ -44,6 +53,7 @@ Specs verified from `docs/hardware/external/docs-critical/DMGXO0178X3CA_Datashee
 ## Selection
 
 - **Current choice:** `DMGXO0178X3CA` (preliminary). It meets every hard requirement; the only open item is driver support, not hardware fit.
+
 - **Open decision:** Commit to custom Linux DRM plus `CHSC5816` touch-driver work for `ICNA3311`, or keep searching for an ~1.8" AMOLED MIPI-DSI touchscreen with official NXP i.MX 8ULP Linux DRM and touch support.
 
 ## Architecture
@@ -51,11 +61,13 @@ Specs verified from `docs/hardware/external/docs-critical/DMGXO0178X3CA_Datashee
 ### Display ownership (tiered)
 
 - Drive the rich Linux touchscreen GUI from the Cortex-A35 (APD) when awake, and an always-on / low-power UI from the Cortex-M33 (RTD) with the APD and LPDDR4X powered down.
+
 - Full rationale and power states: see [tiered-display-power.md](tiered-display-power.md) and [imx8ulp-memory-architecture.md](imx8ulp-memory-architecture.md).
 
 ### Framebuffer in shared SRAM
 
 - The display block can reach the RTD shared SRAM via `NIC_LPAV -> Shared SRAM (connected to S6)`, so up to **768 KB** of internal SRAM is usable as framebuffer memory. This lets the display run with the APD and DDR powered down, though it caps the resolution/size drivable from internal SRAM.
+
 - Budget for `DMGXO0178X3CA` - 368x448 display (single framebuffer, 24-bit RGB888):
   - Pixels: `368 * 448 = 164,864`
   - Bytes: `164,864 * 3 = 494,592` (`494.6 KB` decimal / `483.0 KiB` binary)
@@ -64,9 +76,11 @@ Specs verified from `docs/hardware/external/docs-critical/DMGXO0178X3CA_Datashee
 ## Scope (V1 / V2)
 
 - **V1:** Prove 1-lane MIPI-DSI bring-up and tiered display ownership on the dev build.
+
 - **V2:** Cover glass, optical bonding, and enclosure-integrated touch tuning. See [scope.md](../scope.md).
 
 ## Open questions / To verify
 
 - [ ] Confirm RTD control over `VCI_EN`, `LCD_RESET`, `TP_RESET`, `TP_INT`, and the display rails (`VBAT`, `IOVCC`, `TP_VDD`, `VDD_DSI18`) so the M33 can sequence and drive the panel independently.
+
 - [ ] Validate M33-only MIPI-DSI bring-up using internal shared SRAM on an i.MX 8ULP EVK with the APD and DDR powered down.
