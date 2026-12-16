@@ -7,7 +7,7 @@
 
 ## 1. Overview
 
-Wearable BioNode is a compact (`30 × 30 mm`, dual-PCB) heterogeneous-core biosignal smartwatch built around an application processor running Linux with a touchscreen GUI alongside an always-on real-time microcontroller core for continuous physiological sensing and low-power display control. It combines multi-modal biosignal acquisition (ECG/EMG, PPG/SpO₂/HR, EDA, skin/body temperature, and IMU motion-artifact cancellation) with a tiered emergency beacon (GNSS self-location with BLE phone relay, terrestrial LoRa, and S-band satellite fallback).
+Wearable BioNode is a compact (`30 × 30 mm`, dual-PCB) biosignal smartwatch built on a single heterogeneous processor combining a dual-core Cortex-A35 Application Domain (running Linux with a touchscreen GUI) and a single-core Cortex-M33 Real-Time Domain (always-on physiological sensing and low-power display control). It pairs multi-modal biosignal acquisition (ECG/EMG, PPG/SpO₂/HR, EDA, skin/body temperature, and IMU motion-artifact cancellation) with a tiered emergency beacon (GNSS self-location with BLE phone relay, terrestrial LoRa, and S-band satellite fallback).
 
 ### Guiding principle
 

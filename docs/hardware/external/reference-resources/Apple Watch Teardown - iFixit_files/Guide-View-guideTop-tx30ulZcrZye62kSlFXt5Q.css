@@ -1,0 +1,1 @@
+@layer properties, theme, base, legacy, components, utilities;@layer legacy{:where(.component-GuideTopComponent){width:100%}}
