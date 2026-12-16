@@ -1,7 +1,13 @@
-# BioNode Scope and Requirements (V1 vs V2)
+# BioNode V1 Scope and Requirements
 
-**Project:** Wearable BioNode  
-**Updated:** 2026-12-14
+| Field | Value |
+|---|---|
+| Document | BioNode V1 Scope |
+| Version | v1.0 |
+| Applies to | V1, board Rev A and later |
+| Status | Released |
+| Date | 2026-12-16 |
+| Author | Gugan |
 
 ---
 
@@ -242,7 +248,7 @@ Items deliberately deferred to V2 to keep V1 bring-up tractable:
 | **R-09** | **Critical** | No prior custom or FPC antenna design experience; physically fitting BLE/Wi-Fi, GNSS L1, terrestrial LoRa, and S-band satellite antennas with adequate isolation and keep-outs on `30 × 30 mm` is very tight, and the `IW610` RF front end is still preliminary. | High | High | Prefer proven pre-tuned off-the-shelf chip or FPC antennas over custom geometries where possible; enforce vendor ground-plane and keep-out rules; place pi-matching networks on every RF feed for VNA tuning; evaluate staging sub-GHz LoRa (`OD-07`) if keep-outs cannot fit all four bands; keep Wi-Fi non-gating. | `OD-07`, `OD-03` | Antenna & keep-out lock before layout freeze; retired at `DoD-06/07/08` | Open |
 | **R-10** | **Critical** | Wearable ECG/EMG/EDA/RLD electrodes will likely need custom geometry and skin-safe materials/plating, which are difficult to fabricate and source at low MOQ and directly affect biosignal quality. | High | High | Lock V1 dev-acceptable electrode material, geometry, and vendor early (`OD-06`); validate candidate electrodes on dev boards before ordering the Sensor PCB; favor standard/machinable contact pads or off-the-shelf target contacts for V1 bring-up rather than waiting on custom consumer tooling; defer final consumer electrode polish to V2. | `OD-06` | Dev-board validated & vendor locked before Sensor PCB order; retired at `DoD-04` | Open |
 | **R-03** | **High** | Preliminary `DMGXO0178X3CA` (`ICNA3311`/`CHSC5816`) has Zephyr support but no official NXP Linux DRM/touch driver, and bringing up undocumented panel init sequences and DSI timings from scratch (on Linux and/or M33) carries schedule risk. | High | Medium | Search for an ~1.8" AMOLED module with official NXP i.MX 8ULP Linux DRM/touch support; if keeping `DMGXO0178X3CA`, extract and verify full `CO5300`/`ICNA3311` init sequences and `CHSC5816` register map ahead of board arrival and time-box custom driver work. | `OD-01` | Module locked before Compute schematic start; retired at `DoD-02/03` | Open |
-| **R-11** | **High** | Because the i.MX 8ULP EVK costs more than the V1 board itself and is not an option, hardware bugs, software bring-up, custom drivers, and tiered-display rail changes all show up simultaneously on custom V1 silicon, making cross-layer fault isolation difficult and raising rev-B respin likelihood. | High | Medium | Design V1 for layer-by-layer isolation and recovery: 0-ohm isolation/fallback straps (including `VDD_DIG2` fallback to `VDD1V0_A35`), generous probe test points on all rails/buses, accessible boot-mode straps, UART console, and SWD; verify power/clocks/boot before enabling Linux or DSI; budget schedule/cost for a V1.1 rev-B spin if needed. | `OD-01`, `OD-02`, `OD-05` | DFD/straps locked before schematic freeze; retired at `DoD-01/02/03` | Mitigating |
+| **R-11** | **High** | Because the i.MX 8ULP EVK costs more than the V1 board itself and is not an option, hardware bugs, software bring-up, custom drivers, and tiered-display rail changes all show up simultaneously on custom V1 silicon, making cross-layer fault isolation difficult and raising Rev B respin likelihood. | High | Medium | Design V1 for layer-by-layer isolation and recovery: 0-ohm isolation/fallback straps (including `VDD_DIG2` fallback to `VDD1V0_A35`), generous probe test points on all rails/buses, accessible boot-mode straps, UART console, and SWD; verify power/clocks/boot before enabling Linux or DSI; budget schedule/cost for a Rev B spin if needed. | `OD-01`, `OD-02`, `OD-05` | DFD/straps locked before schematic freeze; retired at `DoD-01/02/03` | Mitigating |
 | **R-14** | **High** | Runtime AMP coordination between Linux (A35) and Zephyr (M33), including inter-core messaging (RPMsg/mailbox), display-ownership handoff, shared-SSRAM cache coherency, and AP/RT power-state transitions, is complex and prone to subtle runtime bugs (distinct from general Linux ramp in `R-07`). | High | Medium | Keep V1 AMP handoff protocol minimal and explicit (single active display owner at a time, clean quiesce/flush before domain handoff); study NXP i.MX 8ULP RPMsg/AMP examples before board arrival; bring up static M33-only and A35-only display modes separately before attempting dynamic handoff. | `OD-02`, `OD-05` | Handoff design before firmware start; retired at `DoD-03` | Open |
 | **R-01** | **High** | The `PCA9460BUKZ` A1 errata (`ES_PCA9460` ER1, requiring `VSYS < 200 mV` before USB re-application after UVLO) is certain because A2 silicon is out of stock globally; the risk is that the active `VSYS` bleed mitigation fails to discharge fast enough, draws too much standby current, or is defeated by pull-up back-feeding. | Medium | High | Design and LTspice-simulate a low-leakage active `VSYS` discharge/bleed circuit; audit every rail and pull-up for back-feeding paths into `VSYS`; bench-test immediate UVLO re-plug recovery during bring-up; migrate to A2 silicon in V2. | `OD-04` | Simulated & audited before schematic freeze; retired at `DoD-01` | Open |
 | **R-04** | **High** | Co-located BLE, GNSS, and LoRa/S-band on a `30 × 30 mm` stack can couple into microvolt ECG/EMG/EDA front ends (creating RF rectification DC offsets) or desense GNSS/LoRa receivers. | Medium | High | Partition Compute vs. Sensor PCBs cleanly (`OD-03`), maintain solid reference planes, supply AFEs from the dedicated ultra-low-noise LDO (`TPS7A2050`), schedule radios via time-multiplexing, and include input RF filtering on AFE channels. | `OD-03` | Partitioning locked before schematic capture; retired at `DoD-08` | Open |
@@ -287,4 +293,14 @@ Items deliberately deferred to V2 to keep V1 bring-up tractable:
 
 - [project-log.md](project-log.md) (Engineering decision log)
 
+- [versioning-and-naming-convention.md](versioning-and-naming-convention.md) (Versioning and naming convention)
+
 - `docs/hardware/external/docs-critical/` (Component datasheets and NXP reference docs)
+
+---
+
+## Revision history
+
+| Version | Date | Author | Change | Reason |
+|---|---|---|---|---|
+| v1.0 | 2026-12-16 | Gugan | Initial controlled release under BioNode versioning convention; standardized `R-11` Rev B token | First formal V1 scope baseline |

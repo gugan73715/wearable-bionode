@@ -68,7 +68,7 @@ Conventions (optional tags for findability later):
 
 - Staged ESD/defibrillation electrode protection: GDT coarse clamp, leakage-limiting series R, bidirectional TVS fine clamp
 
-- Ag/AgCl electrode electrochemistry underpinning the sensing front end
+- Titanium electrodes with a conductive coating (such as silver) for the sensing front end
 
 - Extensive LTspice work on supply/reference filtering, PDN design, and the protection network
 
