@@ -3,10 +3,10 @@
 | Field | Value |
 |---|---|
 | Document | Versioning and Naming Convention |
-| Version | v1.0 |
+| Version | v1.1 |
 | Applies to | BioNode, all generations |
 | Status | Released |
-| Date | 2026-12-16 |
+| Date | 2026-12-17 |
 | Author | Gugan |
 
 ## 1. Purpose
@@ -96,6 +96,8 @@ No two shapes overlap: V plus integer, Rev plus letter, decimal, and three-part 
 
 - Drafts (0.x) and optional patch-level fixes may skip the formal PR to reduce friction. Anything that moves a requirement or a scope boundary goes through PR.
 
+- Branch naming for controlled document PRs follows `bionode<gen>-<doc>-<version>` (for example, `bionodeV1-scope-v1.1`).
+
 ## 7. Document header block (template)
 
 Place at the top of every controlled document:
@@ -131,6 +133,7 @@ Place at the bottom of every controlled document:
 | BioNode V1 Scope v1.0 | First release of the V1 scope document |
 | BioNode V1 Scope v1.1 | Next scope-doc release, same product and board |
 | BioNode V2 Scope v1.0 | Scope document re-baselined for product generation V2 |
+| `bionodeV1-scope-v1.1` | PR branch for updating the V1 scope doc to v1.1 |
 
 ## 10. Applying this to existing documents
 
@@ -145,3 +148,4 @@ Place at the bottom of every controlled document:
 | Version | Date | Author | Change | Reason |
 |---|---|---|---|---|
 | v1.0 | 2026-12-16 | Gugan | Initial release | First baseline of the project versioning convention |
+| v1.1 | 2026-12-17 | Gugan | Added PR branch naming convention (`bionode<gen>-<doc>-<version>`) in Section 6 and Section 9 | Standardize git branch names for controlled document PRs |

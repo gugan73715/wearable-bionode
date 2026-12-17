@@ -3,10 +3,10 @@
 | Field | Value |
 |---|---|
 | Document | BioNode V1 Scope |
-| Version | v1.0 |
+| Version | v1.1 |
 | Applies to | V1, board Rev A and later |
 | Status | Released |
-| Date | 2026-12-16 |
+| Date | 2026-12-17 |
 | Author | Gugan |
 
 ---
@@ -103,7 +103,7 @@ This document intentionally separates **stable requirements** from **changeable 
 
 | ID | Priority | Category | Requirement / Constraint |
 | :--- | :---: | :--- | :--- |
-| **NFR-01** | **Must** | Form Factor | Fit electronics onto a two-board mezzanine stack targeting `30 × 30 mm` (Compute PCB 8-layer HDI, Sensor PCB 6-layer) using discrete self-routed SoC and DRAM. |
+| **NFR-01** | **Must** | Form Factor | Fit electronics onto a two-board FPC-interconnected stack targeting `30 × 30 mm` (Compute PCB 8-layer HDI, Sensor PCB 6-layer) using discrete self-routed SoC and DRAM. |
 | **NFR-02** | **Must** | Display Envelope | Display module footprint `< 40 × 40 mm` (~1.78" to 1.8" wearable AMOLED) with integrated display driver and capacitive touch. |
 | **NFR-03** | **Should** | Battery Life | Target ~18 to 24 h mixed active use (with screen timeout and tiered always-on display) and ~2.5 to 3 day base-system floor (radios off) on a 1S LiPo (~500 to 800 mAh). |
 | **NFR-04** | **Must** | Analog Integrity | Supply sensitive analog front ends from a dedicated ultra-low-noise regulated rail (avoiding ferrite-bead PDN filters) and partition boards to prevent RF desense and RF rectification DC offsets. |
@@ -133,7 +133,7 @@ This section records the current part selections and architecture satisfying Sec
 
 ### Compute, memory, and storage
 
-- Single NXP i.MX 8ULP SoC (`MIMX8UD5DVK08SC`) with dual Cortex-A35 (800 MHz) AP domain, Cortex-M33F (216 MHz) RT domain with 768 KB Shared SRAM (SSRAM), and LPAV/Flex domain, split across a `30 × 30 mm` 8-layer HDI Compute PCB and a `30 × 30 mm` 6-layer Sensor PCB joined by a mezzanine connector.
+- Single NXP i.MX 8ULP SoC (`MIMX8UD5DVK08SC`) with dual Cortex-A35 (800 MHz) AP domain, Cortex-M33F (216 MHz) RT domain with 768 KB Shared SRAM (SSRAM), and LPAV/Flex domain, split across a `30 × 30 mm` 8-layer HDI Compute PCB and a `30 × 30 mm` 6-layer Sensor PCB joined by an FPC interconnect.
 
 - Samsung `K4U6E3S4AA-MGCL` (2 GB LPDDR4X, 4266 MT/s, FBGA-200) for external AP RAM.
 
@@ -179,7 +179,7 @@ This section records the current part selections and architecture satisfying Sec
 
 - 5.2 V boost converter feeding PMIC `LDO2`/`LDO3` and a TI `TPS7A2050PDQNR` (5 V 300 mA ultra-low-noise analog LDO); boost IC reconciliation (`TPS61020DRC` vs `TPS610333DRLR`) is tracked in `OD-04`.
 
-- 1S LiPo battery targeting 500 to 800 mAh on a 2-pin JST connector.
+- 1S LiPo battery targeting 500 to 750 mAh on an FPC connector (see [battery.md](hardware/battery.md)).
 
 ### Interface and OS
 
@@ -256,7 +256,7 @@ Items deliberately deferred to V2 to keep V1 bring-up tractable:
 | **R-08** | **High** | Pulling V2 features (wireless charging, Yocto, ML, defib) or non-gating `Could` items (Wi-Fi, Tensilica DSP) into the V1 critical path risks over-scoping and delaying working hardware. | Medium | High | Enforce this V1/V2 scope boundary and DoD strictly; treat `Could` items as post-DoD stretch work only. | None | Ongoing through V1 DoD | Mitigating |
 | **R-12** | **Medium** | Using an unprotected 1S LiPo cell in a body-worn device relies entirely on the `MAX17335` BMS protection FETs, thermal sensing, and cascaded UVLO to prevent over-discharge, over-current, or unsafe charging. | Low | High | Review `MAX17335` protection schematic and FET sizing carefully; place NTC thermistor directly on the cell; verify charging, over-current, and UVLO cutoff on a current-limited bench supply before connecting a real LiPo cell. | `OD-04` | BMS review before schematic freeze; retired at `DoD-01` | Open |
 | **R-05** | **Medium** | Low-stock and expensive discrete parts (`MIMX8UD5DVK08SC`, `K4U6E3S4AA-MGCL`, `PCA9460`, unprotected 500 to 800 mAh LiPo, custom electrodes) risk BOM churn or build delays. | Medium | Medium | Verify LCSC/JLC global stock early, pre-order long-lead silicon before freezing layout footprints, and keep alternate footprints/parts documented where feasible. | `OD-01`, `OD-04`, `OD-06` | Long-lead parts ordered before layout freeze | Mitigating |
-| **R-13** | **Medium** | Packing the AP, LPDDR4X, radios, PMIC/boost, mezzanine connector, and an awkward watch-form-factor 500 to 800 mAh LiPo cell into a `30 × 30 mm` stack risks Z-height/footprint collisions or localized thermal hot spots. | Medium | Medium | Verify physical LiPo cell L x W x T dimensions (`OD-04`) and seated BGA/package heights against mezzanine stack height in 3D CAD before layout freeze; add thermal vias and copper pours under SoC, PMIC, boost, and RF PAs; measure board temperatures during V1 load testing. | `OD-03`, `OD-04`, `OD-06` | 3D clearance & cell fit checked before layout freeze; thermals verified at `DoD-10` | Open |
+| **R-13** | **Medium** | Packing the AP, LPDDR4X, radios, PMIC/boost, FPC interconnects, and an awkward watch-form-factor 500 to 750 mAh LiPo cell into a `30 × 30 mm` stack risks Z-height/footprint collisions or localized thermal hot spots. | Medium | Medium | Verify physical LiPo cell L x W x T dimensions (`OD-04`) and seated BGA/package heights against the enclosure stack height in 3D CAD before layout freeze; add thermal vias and copper pours under SoC, PMIC, boost, and RF PAs; measure board temperatures during V1 load testing. | `OD-03`, `OD-04`, `OD-06` | 3D clearance & cell fit checked before layout freeze; thermals verified at `DoD-10` | Open |
 | **R-15** | **Medium** | Transmitting on licensed/satellite bands (`LR1121` S-band uplink) requires operator provisioning and regulatory compliance, so over-the-air S-band transmission for `DoD-07` may not be legally or practically available in V1. | Medium | Medium | Verify ISM band limits for BLE/Wi-Fi/terrestrial LoRa; confirm early whether S-band satellite operator access/provisioning is feasible for V1 (`OD-07`); if not, scope `DoD-07` S-band verification to conducted bench/attenuated RF testing rather than unlicensed over-the-air uplink. | `OD-07` | RF test plan & provisioning confirmed before RF layout freeze; retired at `DoD-07` | Open |
 
 - Compute and Sensor PCB layout must not freeze until pre-layout gating risks and P0 decisions (`R-02`/`OD-02`, `R-03`/`OD-01`, `R-04`/`OD-03`, `R-01`/`OD-04`, `R-06`, `R-09`/`OD-07`, `R-10`/`OD-06`, `R-11`) have completed paper/schematic verification and required fallback/debug hooks are in place.
@@ -271,7 +271,7 @@ Items deliberately deferred to V2 to keep V1 bring-up tractable:
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
 | **OD-01** | Display module & Linux driver path | (A) Find ~1.8" AMOLED with official NXP i.MX 8ULP Linux DRM + touch drivers; (B) Lock `DMGXO0178X3CA` (`ICNA3311`/`CHSC5816`) and write custom Linux drivers. | Compute schematic, connector footprint, Linux UI bring-up | `R-03`, `R-11` | **P0** | Before Compute schematic start |
 | **OD-02** | Tiered display power & SSRAM design | Reconcile `VDD_DDR_PLL` & `VDDQX_AO`/`VDDQX` sequencing/DVFS with `VDD_DIG2` on `VDD1V0_M33`, verify TRDC/XRDC SSRAM access and RTD panel control against `IMX8ULPRM`, and define 0-ohm fallback straps to `VDD1V0_A35` on Compute PCB (no EVK). | Power tree lock, Compute schematic & PCB layout | `R-02`, `R-11` | **P0** | Before Compute schematic freeze |
-| **OD-03** | Two-board circuit-domain partitioning | Define exact placement of RF, digital, power, and analog blocks across Compute vs. Sensor PCBs and mezzanine pinout to prevent desense, RF rectification, and Z-clearance clashes. | HLD finalization, both schematics, mezzanine connector selection | `R-04`, `R-09`, `R-13` | **P0** | Before schematic capture |
+| **OD-03** | Two-board circuit-domain partitioning | Define exact placement of RF, digital, power, and analog blocks across Compute vs. Sensor PCBs and FPC interconnect pinout to prevent desense, RF rectification, and Z-clearance clashes. | HLD finalization, both schematics, FPC connector/cable selection | `R-04`, `R-09`, `R-13` | **P0** | Before schematic capture |
 | **OD-04** | Power tree finalization | Complete IC load-current tally on `PCA9460BUKZ`, reconcile 5.2 V boost IC (`TPS61020DRC` vs `TPS610333DRLR`), finalize battery capacity and physical cell L x W x T fit, design/simulate ER1 `VSYS` bleed circuit, and verify `MAX17335` protection & cascaded UVLO. | Power schematic, mechanical stackup, BOM lock | `R-01`, `R-12`, `R-13`, `R-05` | **P0** | Before schematic capture |
 | **OD-06** | Skin-contact electrode material, geometry, & sourcing | Choose V1 electrode material/plating (e.g. silver-plated titanium, gold-plated brass/stainless, or off-the-shelf target contacts), bottom/side contact geometry for ECG/EMG/EDA/RLD, and a low-MOQ sourcing path; validate candidate electrodes on dev boards prior to ordering the Sensor PCB. | Sensor PCB footprint/mechanics, analog front-end bring-up | `R-10`, `R-05`, `R-13` | **P0** | Dev-board validated before Sensor PCB order |
 | **OD-05** | V1 Linux BSP & AP storage/RAM budget | Select exact NXP vendor BSP image and GUI stack; quantify RAM and eMMC storage requirements (confirming AP storage part/capacity) and prepare build/flash workflow ahead of hardware. | Software bring-up plan, AP storage lock | `R-07`, `R-11` | **P1** | Before V1 PCB arrival |
@@ -284,6 +284,8 @@ Items deliberately deferred to V2 to keep V1 bring-up tractable:
 - [Wearable BioNode.drawio](hardware/Wearable%20BioNode.drawio) (High-Level Diagram)
 
 - [power-managment.md](hardware/power-managment.md) (Power architecture)
+
+- [battery.md](hardware/battery.md) (Battery subsystem research, options, and FPC pinout notes)
 
 - [tiered-display-power.md](hardware/tiered-display-power.md) (Tiered display power design decision)
 
@@ -304,3 +306,4 @@ Items deliberately deferred to V2 to keep V1 bring-up tractable:
 | Version | Date | Author | Change | Reason |
 |---|---|---|---|---|
 | v1.0 | 2026-12-16 | Gugan | Initial controlled release under BioNode versioning convention; standardized `R-11` Rev B token | First formal V1 scope baseline |
+| v1.1 | 2026-12-17 | Gugan | Switched compute-to-sensor interconnect from mezzanine to FPC and battery interface from 2-pin JST to FPC (`NFR-01`, Section 4, `R-13`, `OD-03`); added `battery.md` reference | Align V1 scope with FPC board-to-board and FPC battery architecture |
